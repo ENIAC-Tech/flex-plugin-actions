@@ -42,6 +42,11 @@ Create a GitHub Release with a semver tag (e.g. `v1.2.0`). The workflow runs aut
 5. Uploads `.flexplugin` artifact(s) to the GitHub Release
 6. Sends a signed webhook notification to the marketplace server
 
+Release metadata expectations:
+
+- Packaged native plugins must keep manifest `native: true` and the matching `platforms` list so Marketplace and FlexStudio can show compatibility correctly.
+- Networked plugins must keep manifest `requiresNetwork: true`. The Marketplace network badge is driven by that field only; `http` / `websocket` permissions still control runtime access.
+
 The tag may use a leading `v` (`v1.2.0`) or the bare package version (`1.2.0`).
 If the normalized tag version differs from `package.json` `version`, CI fails before building.
 
