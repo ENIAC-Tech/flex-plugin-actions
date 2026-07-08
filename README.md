@@ -50,7 +50,7 @@ Release metadata expectations:
 The tag may use a leading `v` (`v1.2.0`) or the bare package version (`1.2.0`).
 If the normalized tag version differs from `package.json` `version`, CI fails before building.
 
-The marketplace server independently fetches and validates all artifacts from the Release — it does not trust the workflow payload beyond the notification event itself.
+The marketplace server independently fetches and validates all artifacts from the Release. It does not trust the workflow payload beyond the notification event itself.
 
 ## Inputs
 
