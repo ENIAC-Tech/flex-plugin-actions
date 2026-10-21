@@ -7,7 +7,7 @@ on:
         description: "Argument to npm install -g (GitHub tarball URL or @eniac/flexcli@version)"
         type: string
         required: false
-        default: "https://github.com/ENIAC-Tech/flexcli/tarball/refs/heads/v2"
+        default: "https://github.com/ENIAC-Tech/flexcli/tarball/refs/heads/master"
       api-base-url:
         description: "FlexStudio API base URL or hostname (no trailing slash). Webhook: {base}/api/v1/plugins/webhook. May omit scheme (https assumed)."
         type: string
@@ -123,7 +123,7 @@ jobs:
             const osByPlatform = {
               'win32-x64': 'windows-latest',
               'darwin-arm64': 'macos-latest',
-              'darwin-x64': 'macos-13',
+              'darwin-x64': 'macos-15-intel',
               'linux-x64': 'ubuntu-latest'
             };
             const platforms = m.native ? (m.platforms || Object.keys(osByPlatform)) : [];

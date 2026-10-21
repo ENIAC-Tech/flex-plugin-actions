@@ -15,9 +15,9 @@ on:
 
 jobs:
   publish:
-    uses: ENIAC-Tech/flex-plugin-actions/.github/workflows/publish.yml@v1.1.0
+    uses: ENIAC-Tech/flex-plugin-actions/.github/workflows/publish.yml@v1.3.0
     with:
-      flexcli-package: "https://github.com/ENIAC-Tech/flexcli/tarball/refs/heads/v2"
+      flexcli-package: "https://github.com/ENIAC-Tech/flexcli/tarball/refs/heads/master"
       # api-base-url: "https://staging.example.com"   # optional; default https://api.enilinx.com
     secrets:
       webhook-secret: ${{ secrets.FLEX_MARKETPLACE_WEBHOOK_SECRET }}
@@ -56,7 +56,7 @@ The marketplace server independently fetches and validates all artifacts from th
 
 | Input | Required | Default | Description |
 |---|---|---|---|
-| `flexcli-package` | No | `https://github.com/ENIAC-Tech/flexcli/tarball/refs/heads/v2` | Passed to `npm install -g` (tarball URL or `@eniac/flexcli@version` once published) |
+| `flexcli-package` | No | `https://github.com/ENIAC-Tech/flexcli/tarball/refs/heads/master` | Passed to `npm install -g` (tarball URL or `@eniac/flexcli@version` once published) |
 | `api-base-url` | No | `https://api.enilinx.com` | API origin for the marketplace webhook (`{base}/api/v1/plugins/webhook`). Hostname alone (e.g. `api.enilinx.com`) is accepted; `https` is assumed |
 
 ## Secrets
@@ -73,7 +73,7 @@ Set `native: true` in `manifest.json` to enable the matrix build. The workflow m
 |---|---|
 | `win32-x64` | `windows-latest` |
 | `darwin-arm64` | `macos-latest` |
-| `darwin-x64` | `macos-13` |
+| `darwin-x64` | `macos-15-intel` |
 | `linux-x64` | `ubuntu-latest` |
 
 ## Pinning the workflow version
@@ -81,11 +81,11 @@ Set `native: true` in `manifest.json` to enable the matrix build. The workflow m
 It is strongly recommended to pin to a specific release tag rather than `@main`:
 
 ```yaml
-uses: ENIAC-Tech/flex-plugin-actions/.github/workflows/publish.yml@v1.1.0
+uses: ENIAC-Tech/flex-plugin-actions/.github/workflows/publish.yml@v1.3.0
 ```
 
 The marketplace server rejects workflow references that use `@main` or other mutable refs.
 
 ## Migrating from workflow `@v1`
 
-Reusable workflow `@v1` expects the legacy npm-only flexcli install. Plugin scaffolding that uses `flexcli plugin-v2` should pin **`@v1.1.0`** (or newer) and pass **`flexcli-package`** (see usage example above). The previous input `flexcli-version` was removed in favor of `flexcli-package`.
+Reusable workflow `@v1` expects the legacy npm-only flexcli install. Plugin scaffolding that uses `flexcli plugin-v2` should pin **`@v1.3.0`** (or newer) and pass **`flexcli-package`** (see usage example above). The previous input `flexcli-version` was removed in favor of `flexcli-package`.
